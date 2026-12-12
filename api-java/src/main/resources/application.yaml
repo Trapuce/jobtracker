@@ -1,3 +1,5 @@
 spring:
   application:
     name: jobtracker-api
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
