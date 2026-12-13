@@ -13,7 +13,7 @@ class CandidatureTest {
     void une_nouvelle_candidature_a_le_statut_envoyee_et_la_date_du_jour() {
         Candidature c = new Candidature("SII", "Développeur Java");
 
-        assertEquals("ACCEPTEE", c.getStatut());   // erreur volontaire : ça devrait être "ENVOYEE"
+        assertEquals("ENVOYEE", c.getStatut());
         assertEquals(LocalDate.now(), c.getDateCandidature());
     }
 }
