@@ -21,9 +21,11 @@ public class Worker(ILogger<Worker> logger, IConfiguration config) : BackgroundS
         var consumer = new AsyncEventingBasicConsumer(channel);
         consumer.ReceivedAsync += async (_, ea) =>
         {
-            var json = Encoding.UTF8.GetString(ea.Body.ToArray());
-            logger.LogInformation("Nouvelle candidature reçue : {Json}", json);
+             var json = Encoding.UTF8.GetString(ea.Body.ToArray());
+            var message = CandidatureMessages.Parse(json);
+            logger.LogInformation("Nouvelle candidature : {Resume}", CandidatureMessages.Resume(message));
             await channel.BasicAckAsync(ea.DeliveryTag, multiple: false);
+
         };
 
         await channel.BasicConsumeAsync(Queue, autoAck: false, consumer: consumer,
